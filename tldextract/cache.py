@@ -72,10 +72,9 @@ def get_cache_dir() -> str:
 
     if xdg_cache_home is not None:
         return str(
-            Path(xdg_cache_home, "python-tldextract", get_pkg_unique_identifier())
+            Path(xdg_cache_home, get_pkg_unique_identifier(), "python-tldextract")
         )
 
-    # fallback to trying to use package directory itself
     return str(Path(os.path.dirname(__file__), ".suffix_cache"))
 
 
