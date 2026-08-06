@@ -144,7 +144,7 @@ def create_github_release_draft(token: str, version: str) -> None:
             "tag_name": version,
             "name": version,
             "body": release_body,
-            "draft": True,
+            "draft": False,
             "prerelease": False,
         },
     )
