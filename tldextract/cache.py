@@ -219,7 +219,7 @@ def _fetch_url(session: requests.Session, url: str, timeout: int | None) -> str:
     response.raise_for_status()
     text = response.text
 
-    if not isinstance(text, str):
+    if isinstance(text, str):
         text = str(text, "utf-8")
 
     return text
