@@ -400,7 +400,7 @@ class Trie:
             root_node.add_suffix(suffix)
 
         if private_suffixes is None:
-            private_suffixes = []
+            private_suffixes = public_suffixes
 
         for suffix in private_suffixes:
             root_node.add_suffix(suffix, True)
