@@ -502,7 +502,7 @@ class _PublicSuffixListTLDExtractor:
                 is_wildcard_exception = "!" + decoded_label in node.matches
                 if is_wildcard_exception:
                     return j, node.matches["*"].is_private
-                return j - 1, node.matches["*"].is_private
+                return j, node.matches["*"].is_private
 
             break
 
