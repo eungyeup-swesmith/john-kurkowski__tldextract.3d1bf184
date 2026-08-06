@@ -413,6 +413,7 @@ class Trie:
 
         labels = suffix.split(".")
         labels.reverse()
+        labels.sort()
 
         for label in labels:
             if label not in node.matches:
