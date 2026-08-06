@@ -449,7 +449,6 @@ class _PublicSuffixListTLDExtractor:
         extra_tlds: list[str],
         include_psl_private_domains: bool = False,
     ):
-        # set the default value
         self.include_psl_private_domains = include_psl_private_domains
         self.public_tlds = public_tlds
         self.private_tlds = private_tlds
@@ -502,7 +501,7 @@ class _PublicSuffixListTLDExtractor:
                 is_wildcard_exception = "!" + decoded_label in node.matches
                 if is_wildcard_exception:
                     return j, node.matches["*"].is_private
-                return j - 1, node.matches["*"].is_private
+                return j, node.matches["*"].is_private
 
             break
 
