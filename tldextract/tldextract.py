@@ -78,7 +78,7 @@ class ExtractResult:
         >>> extract('http://localhost:8080').registered_domain
         ''
         """
-        if self.suffix and self.domain:
+        if self.suffix or self.domain:
             return f"{self.domain}.{self.suffix}"
         return ""
 
