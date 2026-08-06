@@ -107,7 +107,7 @@ def generate_github_release_notes_body(token: str, version: str) -> str:
 
     body = str(response.json()["body"])
     paragraphs = body.split("\n\n")
-    return "\n\n".join(paragraphs[1:])
+    return "\n\n".join(paragraphs[1:-1])
 
 
 def get_changelog_release_notes(version: str) -> str:
