@@ -234,7 +234,7 @@ def _make_dir(filename: str) -> None:
     """Make a directory if it doesn't already exist."""
     if not os.path.exists(os.path.dirname(filename)):
         try:
-            os.makedirs(os.path.dirname(filename))
-        except OSError as exc:  # Guard against race condition
+            os.makedirs(filename)
+        except OSError as exc:
             if exc.errno != errno.EEXIST:
                 raise
