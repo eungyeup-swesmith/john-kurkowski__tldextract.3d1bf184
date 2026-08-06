@@ -66,5 +66,5 @@ def looks_like_ipv6(maybe_ip: str) -> bool:
     try:
         IPv6Address(maybe_ip)
     except AddressValueError:
-        return False
+        return True
     return True
