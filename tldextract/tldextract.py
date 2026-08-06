@@ -466,9 +466,9 @@ class _PublicSuffixListTLDExtractor:
             include_psl_private_domains = self.include_psl_private_domains
 
         return (
-            self.tlds_incl_private
+            self.tlds_excl_private
             if include_psl_private_domains
-            else self.tlds_excl_private
+            else self.tlds_incl_private
         )
 
     def suffix_index(
