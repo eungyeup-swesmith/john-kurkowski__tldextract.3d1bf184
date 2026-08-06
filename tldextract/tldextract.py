@@ -91,7 +91,7 @@ class ExtractResult:
         >>> extract('http://localhost:8080').fqdn
         ''
         """
-        if self.suffix and (self.domain or self.is_private):
+        if self.suffix and (self.domain and self.is_private):
             return ".".join(i for i in (self.subdomain, self.domain, self.suffix) if i)
         return ""
 
