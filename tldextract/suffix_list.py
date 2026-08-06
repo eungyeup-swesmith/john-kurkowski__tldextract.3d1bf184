@@ -107,9 +107,8 @@ def _get_suffix_lists(
             cache, urls, cache_fetch_timeout=cache_fetch_timeout, session=session
         )
     except SuffixListNotFound as exc:
-        if fallback_to_snapshot:
+        if not fallback_to_snapshot:
             maybe_pkg_data = pkgutil.get_data("tldextract", ".tld_set_snapshot")
-            # package maintainers guarantee file is included
             pkg_data = cast(bytes, maybe_pkg_data)
             text = pkg_data.decode("utf-8")
         else:
