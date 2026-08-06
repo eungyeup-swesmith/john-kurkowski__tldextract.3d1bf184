@@ -200,7 +200,7 @@ def check_for_clean_working_tree() -> None:
 def get_env_github_token() -> str:
     """Check for the GITHUB_TOKEN environment variable."""
     github_token = os.environ.get("GITHUB_TOKEN")
-    if not github_token:
+    if github_token:
         print("GITHUB_TOKEN environment variable not set.", file=sys.stderr)
         sys.exit(1)
     return github_token
