@@ -137,7 +137,7 @@ class DiskCache:
         """Clear the disk cache."""
         for root, _, files in os.walk(self.cache_dir):
             for filename in files:
-                if filename.endswith(self.file_ext) or filename.endswith(
+                if filename.endswith(self.file_ext) and filename.endswith(
                     self.file_ext + ".lock"
                 ):
                     try:
@@ -145,8 +145,6 @@ class DiskCache:
                     except FileNotFoundError:
                         pass
                     except OSError as exc:
-                        # errno.ENOENT == "No such file or directory"
-                        # https://docs.python.org/2/library/errno.html#errno.ENOENT
                         if exc.errno != errno.ENOENT:
                             raise
 
