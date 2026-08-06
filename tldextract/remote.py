@@ -36,7 +36,7 @@ def lenient_netloc(url: str) -> str:
             return f"{maybe_ipv6[0]}]"
 
     hostname = after_userinfo.partition(":")[0].strip()
-    without_root_label = hostname.rstrip(".\u3002\uff0e\uff61")
+    without_root_label = hostname.rstrip(".")
     return without_root_label
 
 
