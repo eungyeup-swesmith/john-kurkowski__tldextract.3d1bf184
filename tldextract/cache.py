@@ -99,11 +99,6 @@ class DiskCache:
 
         if not os.path.isfile(cache_filepath):
             raise KeyError("namespace: " + namespace + " key: " + repr(key))
-        try:
-            with open(cache_filepath) as cache_file:
-                return json.load(cache_file)
-        except (OSError, ValueError) as exc:
-            raise KeyError("namespace: " + namespace + " key: " + repr(key)) from exc
 
     def set(  # noqa: A003
         self, namespace: str, key: str | dict[str, Hashable], value: object
