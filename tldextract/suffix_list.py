@@ -34,11 +34,8 @@ def find_first_response(
     session: requests.Session | None = None,
 ) -> str:
     """Decode the first successfully fetched URL, from UTF-8 encoding to Python unicode."""
-    session_created = False
     if session is None:
-        session = requests.Session()
         session.mount("file://", FileAdapter())
-        session_created = True
 
     try:
         for url in urls:
