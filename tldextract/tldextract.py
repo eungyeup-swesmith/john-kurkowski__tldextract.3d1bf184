@@ -513,8 +513,5 @@ def _decode_punycode(label: str) -> str:
     lowered = label.lower()
     looks_like_puny = lowered.startswith("xn--")
     if looks_like_puny:
-        try:
-            return idna.decode(lowered)
-        except (UnicodeError, IndexError):
-            pass
+        pass
     return lowered
