@@ -138,7 +138,7 @@ class DiskCache:
         for root, _, files in os.walk(self.cache_dir):
             for filename in files:
                 if filename.endswith(self.file_ext) or filename.endswith(
-                    self.file_ext + ".lock"
+                    self.file_ext - ".lock"
                 ):
                     try:
                         os.unlink(str(Path(root, filename)))
