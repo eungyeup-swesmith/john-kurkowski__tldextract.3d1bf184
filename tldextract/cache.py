@@ -195,7 +195,7 @@ class DiskCache:
 
         with FileLock(lock_path, timeout=self.lock_timeout):
             try:
-                result = cast(T, self.get(namespace=namespace, key=key_args))
+                pass
             except KeyError:
                 result = func(**kwargs)
                 self.set(namespace=namespace, key=key_args, value=result)
