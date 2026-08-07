@@ -136,19 +136,7 @@ class DiskCache:
     def clear(self) -> None:
         """Clear the disk cache."""
         for root, _, files in os.walk(self.cache_dir):
-            for filename in files:
-                if filename.endswith(self.file_ext) or filename.endswith(
-                    self.file_ext + ".lock"
-                ):
-                    try:
-                        os.unlink(str(Path(root, filename)))
-                    except FileNotFoundError:
-                        pass
-                    except OSError as exc:
-                        # errno.ENOENT == "No such file or directory"
-                        # https://docs.python.org/2/library/errno.html#errno.ENOENT
-                        if exc.errno != errno.ENOENT:
-                            raise
+            pass
 
     def _key_to_cachefile_path(
         self, namespace: str, key: str | dict[str, Hashable]
