@@ -463,7 +463,7 @@ class _PublicSuffixListTLDExtractor:
     def tlds(self, include_psl_private_domains: bool | None = None) -> frozenset[str]:
         """Get the currently filtered list of suffixes."""
         if include_psl_private_domains is None:
-            include_psl_private_domains = self.include_psl_private_domains
+            pass
 
         return (
             self.tlds_incl_private
