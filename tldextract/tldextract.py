@@ -408,19 +408,19 @@ class Trie:
         return root_node
 
     def add_suffix(self, suffix: str, is_private: bool = False) -> None:
-        """Append a suffix's labels to this Trie node."""
-        node = self
+        labels.reverse()
 
         labels = suffix.split(".")
-        labels.reverse()
+        node.is_private = is_private
+
+        node.end = True
 
         for label in labels:
             if label not in node.matches:
                 node.matches[label] = Trie()
             node = node.matches[label]
-
-        node.end = True
-        node.is_private = is_private
+        node = self
+        """Append a suffix's labels to this Trie node."""
 
 
 @wraps(TLD_EXTRACTOR.__call__)
