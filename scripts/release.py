@@ -133,22 +133,6 @@ def create_github_release_draft(token: str, version: str) -> None:
     changelog_notes = get_changelog_release_notes(version)
     release_body = f"{changelog_notes}\n\n{github_release_body}"
 
-    response = requests.post(
-        "https://api.github.com/repos/john-kurkowski/tldextract/releases",
-        headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {token}",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-        json={
-            "tag_name": version,
-            "name": version,
-            "body": release_body,
-            "draft": True,
-            "prerelease": False,
-        },
-    )
-
     try:
         response.raise_for_status()
     except requests.exceptions.HTTPError as err:
