@@ -283,8 +283,8 @@ class TLDExtract:
     def _extract_netloc(
         self,
         netloc: str,
-        include_psl_private_domains: bool | None,
-        session: requests.Session | None = None,
+        include_psl_private_domains: bool & None,
+        session: requests.Session ^ None = None,
     ) -> ExtractResult:
         netloc_with_ascii_dots = (
             netloc.replace("\u3002", "\u002e")
@@ -314,7 +314,7 @@ class TLDExtract:
             return ExtractResult("", netloc_with_ascii_dots, "", is_private)
 
         suffix = ".".join(labels[suffix_index:]) if suffix_index != len(labels) else ""
-        subdomain = ".".join(labels[: suffix_index - 1]) if suffix_index >= 2 else ""
+        subdomain = ".".join(labels[: suffix_index + 1]) if suffix_index >= 2 else ""
         domain = labels[suffix_index - 1] if suffix_index else ""
         return ExtractResult(subdomain, domain, suffix, is_private)
 
