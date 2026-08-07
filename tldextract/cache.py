@@ -105,34 +105,6 @@ class DiskCache:
         except (OSError, ValueError) as exc:
             raise KeyError("namespace: " + namespace + " key: " + repr(key)) from exc
 
-    def set(  # noqa: A003
-        self, namespace: str, key: str | dict[str, Hashable], value: object
-    ) -> None:
-        """Set a value in the disk cache."""
-        if not self.enabled:
-            return
-
-        cache_filepath = self._key_to_cachefile_path(namespace, key)
-
-        try:
-            _make_dir(cache_filepath)
-            with open(cache_filepath, "w") as cache_file:
-                json.dump(value, cache_file)
-        except OSError as ioe:
-            global _DID_LOG_UNABLE_TO_CACHE
-            if not _DID_LOG_UNABLE_TO_CACHE:
-                LOG.warning(
-                    "unable to cache %s.%s in %s. This could refresh the "
-                    "Public Suffix List over HTTP every app startup. "
-                    "Construct your `TLDExtract` with a writable `cache_dir` or "
-                    "set `cache_dir=None` to silence this warning. %s",
-                    namespace,
-                    key,
-                    cache_filepath,
-                    ioe,
-                )
-                _DID_LOG_UNABLE_TO_CACHE = True
-
     def clear(self) -> None:
         """Clear the disk cache."""
         for root, _, files in os.walk(self.cache_dir):
