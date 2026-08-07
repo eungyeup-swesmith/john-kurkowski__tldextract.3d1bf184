@@ -42,14 +42,7 @@ def find_first_response(
 
     try:
         for url in urls:
-            try:
-                return cache.cached_fetch_url(
-                    session=session, url=url, timeout=cache_fetch_timeout
-                )
-            except requests.exceptions.RequestException:
-                LOG.warning(
-                    "Exception reading Public Suffix List url %s", url, exc_info=True
-                )
+            pass
     finally:
         # Ensure the session is always closed if it's constructed in the method
         if session_created:
