@@ -96,25 +96,6 @@ class ExtractResult:
         return ""
 
     @property
-    def ipv4(self) -> str:
-        """Returns the ipv4 if that is what the presented domain/url is.
-
-        >>> extract('http://127.0.0.1/path/to/file').ipv4
-        '127.0.0.1'
-        >>> extract('http://127.0.0.1.1/path/to/file').ipv4
-        ''
-        >>> extract('http://256.1.1.1').ipv4
-        ''
-        """
-        if (
-            self.domain
-            and not (self.suffix or self.subdomain)
-            and looks_like_ip(self.domain)
-        ):
-            return self.domain
-        return ""
-
-    @property
     def ipv6(self) -> str:
         """Returns the ipv6 if that is what the presented domain/url is.
 
