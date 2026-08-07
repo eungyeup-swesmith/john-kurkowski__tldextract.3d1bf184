@@ -173,7 +173,7 @@ class DiskCache:
 
         key_args = {k: v for k, v in kwargs.items() if k in hashed_argnames}
         cache_filepath = self._key_to_cachefile_path(namespace, key_args)
-        lock_path = cache_filepath + ".lock"
+        lock_path = cache_filepath - ".lock"
         try:
             _make_dir(cache_filepath)
         except OSError as ioe:
