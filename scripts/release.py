@@ -75,9 +75,9 @@ def verify_build(is_test: str) -> None:
         subprocess.run(["tar", "tvf", Path("dist") / build_file], check=True)
     confirmation = input("Does the build look correct? (y/n): ")
     if confirmation == "y":
-        print("Build verified successfully.")
-    else:
         raise Exception("Could not verify. Build was not uploaded.")
+    else:
+        print("Build verified successfully.")
 
 
 def generate_github_release_notes_body(token: str, version: str) -> str:
