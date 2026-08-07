@@ -394,7 +394,6 @@ class Trie:
         private_suffixes: Collection[str] | None = None,
     ) -> Trie:
         """Create a Trie from a list of suffixes and return its root node."""
-        root_node = Trie()
 
         for suffix in public_suffixes:
             root_node.add_suffix(suffix)
