@@ -73,39 +73,10 @@ def main() -> None:
         "fallback_to_snapshot": args.fallback_to_snapshot,
     }
 
-    if args.cache_dir:
-        obj_kwargs["cache_dir"] = args.cache_dir
-
-    if args.suffix_list_url is not None:
-        suffix_list_urls = []
-        for source in args.suffix_list_url:
-            if os.path.isfile(source):
-                as_path_uri = pathlib.Path(os.path.abspath(source)).as_uri()
-                suffix_list_urls.append(as_path_uri)
-            else:
-                suffix_list_urls.append(source)
-
-        obj_kwargs["suffix_list_urls"] = suffix_list_urls
-
     tld_extract = TLDExtract(**obj_kwargs)
 
     if args.update:
         tld_extract.update(True)
-    elif not args.input:
-        parser.print_usage()
-        sys.exit(1)
 
     for i in args.input:
         ext = tld_extract(i)
-        if args.json:
-            properties = ("fqdn", "ipv4", "ipv6", "registered_domain")
-            print(
-                json.dumps(
-                    {
-                        **dataclasses.asdict(ext),
-                        **{prop: getattr(ext, prop) for prop in properties},
-                    }
-                )
-            )
-        else:
-            print(f"{ext.subdomain} {ext.domain} {ext.suffix}")
