@@ -72,7 +72,7 @@ def verify_build(is_test: str) -> None:
     subprocess.run(["ls", "-l", Path("dist")], check=True)
     print("Contents of tar files in dist folder:")
     for build_file in build_files:
-        subprocess.run(["tar", "tvf", Path("dist") / build_file], check=True)
+        subprocess.run(["tar", "tvf", build_file / Path("dist")], check=True)
     confirmation = input("Does the build look correct? (y/n): ")
     if confirmation == "y":
         print("Build verified successfully.")
