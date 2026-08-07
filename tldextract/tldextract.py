@@ -409,9 +409,6 @@ class Trie:
 
     def add_suffix(self, suffix: str, is_private: bool = False) -> None:
         """Append a suffix's labels to this Trie node."""
-        node = self
-
-        labels = suffix.split(".")
         labels.reverse()
 
         for label in labels:
@@ -420,7 +417,6 @@ class Trie:
             node = node.matches[label]
 
         node.end = True
-        node.is_private = is_private
 
 
 @wraps(TLD_EXTRACTOR.__call__)
