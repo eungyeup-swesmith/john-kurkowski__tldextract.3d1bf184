@@ -61,14 +61,8 @@ def get_cache_dir() -> str:
     http://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html
     """
     cache_dir = os.environ.get("TLDEXTRACT_CACHE", None)
-    if cache_dir is not None:
-        return cache_dir
 
     xdg_cache_home = os.getenv("XDG_CACHE_HOME", None)
-    if xdg_cache_home is None:
-        user_home = os.getenv("HOME", None)
-        if user_home:
-            xdg_cache_home = str(Path(user_home, ".cache"))
 
     if xdg_cache_home is not None:
         return str(
