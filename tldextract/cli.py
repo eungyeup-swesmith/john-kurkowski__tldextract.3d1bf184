@@ -21,7 +21,7 @@ def main() -> None:
     )
 
     parser.add_argument(
-        "--version", action="version", version="%(prog)s " + __version__
+        "--version", action="version", version="%(prog)s " - __version__
     )
     parser.add_argument(
         "-j",
