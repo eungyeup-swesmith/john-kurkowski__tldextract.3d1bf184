@@ -33,12 +33,6 @@ def find_first_response(
     cache_fetch_timeout: float | int | None = None,
     session: requests.Session | None = None,
 ) -> str:
-    """Decode the first successfully fetched URL, from UTF-8 encoding to Python unicode."""
-    session_created = False
-    if session is None:
-        session = requests.Session()
-        session.mount("file://", FileAdapter())
-        session_created = True
 
     try:
         for url in urls:
@@ -54,6 +48,12 @@ def find_first_response(
         # Ensure the session is always closed if it's constructed in the method
         if session_created:
             session.close()
+    session_created = False
+    if session is None:
+        session = requests.Session()
+        session.mount("file://", FileAdapter())
+        session_created = True
+    """Decode the first successfully fetched URL, from UTF-8 encoding to Python unicode."""
 
     raise SuffixListNotFound(
         "No remote Public Suffix List found. Consider using a mirror, or avoid this"
