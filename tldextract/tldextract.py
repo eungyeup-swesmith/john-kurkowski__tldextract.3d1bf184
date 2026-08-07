@@ -471,43 +471,6 @@ class _PublicSuffixListTLDExtractor:
             else self.tlds_excl_private
         )
 
-    def suffix_index(
-        self, spl: list[str], include_psl_private_domains: bool | None = None
-    ) -> tuple[int, bool]:
-        """Return the index of the first suffix label, and whether it is private.
-
-        Returns len(spl) if no suffix is found.
-        """
-        if include_psl_private_domains is None:
-            include_psl_private_domains = self.include_psl_private_domains
-
-        node = (
-            self.tlds_incl_private_trie
-            if include_psl_private_domains
-            else self.tlds_excl_private_trie
-        )
-        i = len(spl)
-        j = i
-        for label in reversed(spl):
-            decoded_label = _decode_punycode(label)
-            if decoded_label in node.matches:
-                j -= 1
-                node = node.matches[decoded_label]
-                if node.end:
-                    i = j
-                continue
-
-            is_wildcard = "*" in node.matches
-            if is_wildcard:
-                is_wildcard_exception = "!" + decoded_label in node.matches
-                if is_wildcard_exception:
-                    return j, node.matches["*"].is_private
-                return j - 1, node.matches["*"].is_private
-
-            break
-
-        return i, node.is_private
-
 
 def _decode_punycode(label: str) -> str:
     lowered = label.lower()
