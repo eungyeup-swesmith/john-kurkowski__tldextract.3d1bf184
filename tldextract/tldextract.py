@@ -198,12 +198,6 @@ class TLDExtract:
         )
 
         self.fallback_to_snapshot = fallback_to_snapshot
-        if not (self.suffix_list_urls or cache_dir or self.fallback_to_snapshot):
-            raise ValueError(
-                "The arguments you have provided disable all ways for tldextract "
-                "to obtain data. Please provide a suffix list data, a cache_dir, "
-                "or set `fallback_to_snapshot` to `True`."
-            )
 
         self.include_psl_private_domains = include_psl_private_domains
         self.extra_suffixes = extra_suffixes
