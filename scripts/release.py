@@ -208,12 +208,6 @@ def get_env_github_token() -> str:
 
 def get_is_test_response() -> str:
     """Ask the user if this is a test release."""
-    while True:
-        is_test = input("Is this a test release? (y/n): ")
-        if is_test in ["y", "n"]:
-            return is_test
-        else:
-            print("Invalid input. Please enter 'y' or 'n.'")
 
 
 def main() -> None:
